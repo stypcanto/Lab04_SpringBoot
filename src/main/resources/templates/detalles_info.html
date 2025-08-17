@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- xmlns:th="http://www.thymeleaf.org"
+     👉 Esto habilita el uso de atributos propios de Thymeleaf
+     como th:text, th:if, th:each, etc. -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- th:text="${titulo}"
+         👉 Inserta el valor de la variable "titulo" enviada desde el controlador.
+         Si no existe, se mostrará el texto por defecto entre las etiquetas -->
+    <title th:text="${titulo}">Página de Detalles</title>
+    <!-- 🔗 Vinculamos CSS profesional desde carpeta static -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<div class="container">
+    <!-- th:text reemplaza el contenido de la etiqueta con el valor de la variable -->
+    <h1 th:text="${titulo}">Título por defecto</h1>
+
+    <!-- Aquí se muestra la descripción enviada desde el backend -->
+    <p th:text="${descripcion}">Descripción por defecto</p>
+
+    <!-- Ejemplo con etiqueta anidada:
+         Se imprime "Autor:" como texto fijo,
+         y dentro el valor dinámico de la variable "autor" -->
+    <p>
+        <strong>Autor:</strong>
+        <span th:text="${autor}">Autor por defecto</span>
+    </p>
+
+</div>
+
+
+</body>
+</html>
+
+
+<!--
+🔹 ¿Entonces AJAX ya no se usa?
+
+✅ Con Thymeleaf:
+La data inicial se pasa del backend al HTML en el renderizado del servidor.
+Ejemplo: ${usuario.nombre} se reemplaza en el HTML antes de enviarse al navegador.
+
+✅ Con AJAX/Fetch/JS:
+Si luego necesitas refrescar datos dinámicamente sin recargar la página
+(ej: un chat, tabla en vivo, notificaciones, etc.),
+ahí sí vuelves a usar AJAX/Fetch para consumir APIs REST del backend.
+
+📌 En resumen:
+Thymeleaf = integración directa backend → frontend (solo al render inicial).
+AJAX/JS   = cuando necesitas actualizar la vista sin recargar.
+-->
